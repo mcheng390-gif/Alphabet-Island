@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>字母探險島 Alphabet Island</title>
+  <!-- 引入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 引入兒童易讀字型：Andika (單層小寫a/g)、Fredoka (圓潤標題)、Noto Sans TC (繁體中文) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Andika:ital,wght@0,400;0,700;1,400&family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FBF7EE',
+            card: '#FFFDF8',
+            ink: '#3B3D39',
+            sage: '#6CA679',
+            sageDark: '#52875E',
+            skySoft: '#5C9EC4',
+            skyDark: '#437FA3',
+            honey: '#E8B552',
+            honeyDark: '#CC9732',
+            coral: '#E28575',
+            coralDark: '#C96857',
+            lavender: '#9382BC',
+            lavenderDark: '#75649F',
+            forestRest: '#DCEAD7',
+          },
+          fontFamily: {
+            letter: ['Andika', 'Fredoka', 'sans-serif'],
+            title: ['Fredoka', 'Noto Sans TC', 'sans-serif'],
+            zh: ['Noto Sans TC', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* 護眼低藍光基礎樣式與幼兒大觸控優化 */
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      background-color: #FBF7EE;
+      color: #3B3D39;
+      font-family: 'Noto Sans TC', sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(rgba(108, 166, 121, 0.08) 2px, transparent 2px),
+        radial-gradient(rgba(232, 181, 82, 0.08) 2px, transparent 2px);
+      background-size: 40px 40px;
+      background-position: 0 0, 20px 20px;
+    }
+
+    /* 可愛立體軟按鈕效果 */
+    .btn-soft {
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+      box-shadow: 0 5px 0 rgba(59, 61, 57, 0.14);
+      min-height: 56px;
+      touch-action: manipulation;
+    }
+    .btn-soft:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 rgba(59, 61, 57, 0.14);
+    }
+    .btn-soft:hover {
+      filter: brightness(1.03);
+    }
+
+    .card-soft {
+      background-color: #FFFDF8;
+      border: 3px solid rgba(59, 61, 57, 0.08);
+      box-shadow: 0 8px 20px rgba(59, 61, 57, 0.06);
+    }
+
+    /* 柔和彈跳動畫（避免高頻閃爍） */
+    @keyframes gentleBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-gentle-bounce {
+      animation: gentleBounce 2.8s ease-in-out infinite;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.88); opacity: 0; }
+      70% { transform: scale(1.04); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop-in {
+      animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+    }
+    .animate-gentle-shake {
+      animation: gentleShake 0.42s ease-in-out;
+    }
+
+    /* 蓋章咚！動畫 */
+    @keyframes stampSlam {
+      0% { transform: scale(2.2) rotate(-18deg); opacity: 0; }
+      60% { transform: scale(0.92) rotate(4deg); opacity: 1; }
+      100% { transform: scale(1) rotate(-4deg); opacity: 1; }
+    }
+    .animate-stamp {
+      animation: stampSlam 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* 語音辨識聲波圓圈 */
+    @keyframes pulseRing {
+      0% { transform: scale(1); opacity: 0.65; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+    .mic-pulse::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background-color: #E28575;
+      animation: pulseRing 1.4s ease-out infinite;
+      z-index: -1;
+    }
+
+    /* 護眼呼吸圓圈 */
+    @keyframes breatheCircle {
+      0%, 100% { transform: scale(0.9); opacity: 0.7; }
+      50% { transform: scale(1.22); opacity: 1; }
+    }
+    .animate-breathe {
+      animation: breatheCircle 4.5s ease-in-out infinite;
+    }
+
+    /* 縫線貼紙本效果 */
+    .passport-stitch {
+      border: 3px dashed rgba(147, 130, 188, 0.45);
+      background-image: linear-gradient(to right, rgba(255,253,248,0.9), rgba(251,247,238,0.95));
+    }
+
+    /* 獎狀列印樣式 */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #certificate-printable, #certificate-printable * {
+        visibility: visible;
+      }
+      #certificate-printable {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none !important;
+        border: 4px solid #E8B552 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+
+    /* 畫板觸控防止捲動 */
+    canvas.draw-pad {
+      touch-action: none;
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+  <!-- 頂部護眼太陽進度條與導航列 -->
+  <header class="sticky top-0 z-30 bg-card/95 backdrop-blur-sm border-b-2 border-ink/10 px-3 py-2 sm:px-5 sm:py-3">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <!-- 返回首頁 / 標題 -->
+      <button onclick="goHome()" class="flex items-center gap-2 text-left rounded-2xl px-2 py-1 hover:bg-cream transition">
+        <span class="text-2xl sm:text-3xl">🏝️</span>
+        <div>
+          <h1 class="font-title font-bold text-base sm:text-xl leading-tight text-ink">字母探險島</h1>
+          <p class="text-[11px] sm:text-xs text-ink/65 font-letter">Alphabet Island</p>
+        </div>
+      </button>
+
+      <!-- 護眼 15 分鐘太陽進度條 -->
+      <div class="flex-1 min-w-[170px] max-w-xs sm:max-w-sm mx-1">
+        <div class="flex items-center justify-between text-xs font-bold text-ink/75 mb-1 px-1">
+          <span class="flex items-center gap-1">
+            <span id="timer-sun-icon">☀️</span>
+            <span id="timer-status-text">護眼小太陽</span>
+          </span>
+          <span id="timer-display" class="font-letter tracking-wide">15:00</span>
+        </div>
+        <div class="w-full h-3 bg-ink/10 rounded-full overflow-hidden p-0.5">
+          <div id="timer-progress-bar" class="h-full bg-honey rounded-full transition-all duration-700" style="width: 100%"></div>
+        </div>
+      </div>
+
+      <!-- 右側星星數與家長百寶箱 -->
+      <div class="flex items-center gap-2">
+        <div class="flex items-center gap-1.5 bg-honey/20 border-2 border-honey/50 rounded-full px-3 py-1.5 font-bold text-sm sm:text-base text-ink">
+          <span>⭐</span>
+          <span id="header-stars" class="font-letter">0</span>
+        </div>
+        <button onclick="openParentLock('settings')" title="家長百寶箱" class="btn-soft min-h-[44px] h-11 px-3 rounded-2xl bg-lavender/20 border-2 border-lavender/40 text-ink flex items-center gap-1 font-bold text-sm">
+          <span>⚙️</span>
+          <span class="hidden sm:inline">家長</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 第 12 分鐘溫柔提醒橫幅 -->
+  <div id="banner-12min" class="hidden sticky top-[68px] z-20 px-4 pt-2">
+    <div class="max-w-3xl mx-auto bg-honey/30 border-2 border-honey rounded-2xl px-4 py-3 flex items-center justify-between gap-3 shadow-sm animate-pop-in">
+      <div class="flex items-center gap-3">
+        <span class="text-2xl">🌤️</span>
+        <p class="font-bold text-ink text-sm sm:text-base">
+          再過 3 分鐘就要讓眼睛休息囉，把這一關玩完剛剛好！
+        </p>
+      </div>
+      <button onclick="document.getElementById('banner-12min').classList.add('hidden')" class="px-3 py-1.5 rounded-xl bg-card font-bold text-xs text-ink/75 border border-ink/15 shrink-0">
+        知道囉
+      </button>
+    </div>
+  </div>
+
+  <!-- 主要遊戲內容舞台 -->
+  <main id="app-stage" class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 flex flex-col">
+    <!-- 動態渲染視圖 -->
+  </main>
+
+  <!-- 輕量浮動訊息條 (取代 alert) -->
+  <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden pointer-events-none">
+    <div id="toast-content" class="bg-ink text-card px-5 py-3 rounded-2xl font-bold text-sm sm:text-base shadow-lg flex items-center gap-2">
+    </div>
+  </div>
+
+  <!-- 柔和紙花星星 Canvas -->
+  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-40"></canvas>
+
+  <!-- 1. 啟動前護眼小提醒彈窗 (解鎖瀏覽器音訊權限) -->
+  <div id="modal-welcome" class="fixed inset-0 z-50 bg-ink/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="card-soft rounded-3xl max-w-md w-full p-6 sm:p-8 text-center animate-pop-in">
+      <div class="text-6xl mb-3 animate-gentle-bounce">🐻‍❄️</div>
+      <h2 class="font-title font-bold text-2xl sm:text-3xl text-ink mb-2">歡迎來到字母探險島！</h2>
+      <p class="text-ink/75 text-sm sm:text-base mb-5">出發前，先跟小熊一起檢查護眼姿勢：</p>
+
+      <div class="bg-forestRest/60 border-2 border-sage/40 rounded-2xl p-4 text-left space-y-3 mb-6">
+        <div class="flex items-center gap-3">
+          <span class="text-2xl">🪑</span>
+          <span class="font-bold text-ink text-sm sm:text-base">背脊坐直，不趴在桌子上</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="text-2xl">📏</span>
+          <span class="font-bold text-ink text-sm sm:text-base">眼睛離螢幕 40 公分以上</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="text-2xl">💡</span>
+          <span class="font-bold text-ink text-sm sm:text-base">環境光線要充足喔！</span>
+        </div>
+      </div>
+
+      <button onclick="startAdventure()" class="btn-soft w-full rounded-2xl bg-sage text-white font-bold text-lg sm:text-xl py-4 flex items-center justify-center gap-2">
+        <span>準備好了，出發！</span>
+        <span>🚀</span>
+      </button>
+      <p class="text-xs text-ink/50 mt-3">點擊後將自動開啟溫柔語音與音效（每次課程 15 分鐘）</p>
+    </div>
+  </div>
+
+  <!-- 2. 第 15 分鐘自動護眼休息畫面 -->
+  <div id="modal-eye-rest" class="fixed inset-0 z-50 hidden bg-forestRest flex flex-col items-center justify-center p-5 text-center">
+    <div class="max-w-lg w-full card-soft rounded-3xl p-6 sm:p-8 flex flex-col items-center">
+      <!-- 可愛閉眼小熊插畫 SVG + 呼吸圓圈 -->
+      <div class="relative w-40 h-40 flex items-center justify-center mb-4">
+        <div class="absolute inset-2 rounded-full bg-sage/25 animate-breathe"></div>
+        <svg viewBox="0 0 120 120" class="w-32 h-32 relative z-10">
+          <!-- 耳朵 -->
+          <circle cx="30" cy="34" r="16" fill="#C9A27E" />
+          <circle cx="30" cy="34" r="9" fill="#E8CFB4" />
+          <circle cx="90" cy="34" r="16" fill="#C9A27E" />
+          <circle cx="90" cy="34" r="9" fill="#E8CFB4" />
+          <!-- 臉 -->
+          <circle cx="60" cy="64" r="40" fill="#D4B08C" />
+          <ellipse cx="60" cy="74" rx="18" ry="13" fill="#FBF7EE" />
+          <!-- 閉眼微笑弧線 -->
+          <path d="M 38 58 Q 45 64 52 58" fill="none" stroke="#3B3D39" stroke-width="3.5" stroke-linecap="round" />
+          <path d="M 68 58 Q 75 64 82 58" fill="none" stroke="#3B3D39" stroke-width="3.5" stroke-linecap="round" />
+          <!-- 腮紅 -->
+          <ellipse cx="34" cy="68" rx="7" ry="4" fill="#E28575" opacity="0.45" />
+          <ellipse cx="86" cy="68" rx="7" ry="4" fill="#E28575" opacity="0.45" />
+          <!-- 鼻子與嘴巴 -->
+          <ellipse cx="60" cy="70" rx="5" ry="3.5" fill="#3B3D39" />
+          <path d="M 55 77 Q 60 82 65 77" fill="none" stroke="#3B3D39" stroke-width="2.5" stroke-linecap="round" />
+        </svg>
+      </div>
+
+      <h2 class="font-title font-bold text-2xl sm:text-3xl text-sageDark mb-2">眼睛休息時間到囉！</h2>
+      <p class="text-ink/80 font-bold text-base sm:text-lg mb-4">跟著小熊一起看遠方、慢慢眨眨眼 20 秒吧</p>
+
+      <div class="w-full max-w-xs mb-4">
+        <div class="text-4xl font-letter font-bold text-sageDark mb-2"><span id="rest-countdown">20</span> 秒</div>
+        <div class="w-full h-3.5 bg-ink/10 rounded-full overflow-hidden">
+          <div id="rest-progress-bar" class="h-full bg-sage rounded-full transition-all duration-1000" style="width: 100%"></div>
+        </div>
+      </div>
+
+      <p id="rest-guide-tip" class="text-sm text-ink/70 bg-cream rounded-2xl px-4 py-2 mb-6">
+        🌿 望向窗外綠色植物或遠遠的地方，深呼吸～
+      </p>
+
+      <div id="rest-action-buttons" class="hidden flex-col sm:flex-row gap-3 w-full">
+        <button onclick="finishRestAndViewPassport()" class="btn-soft flex-1 rounded-2xl bg-sage text-white font-bold py-3.5 px-4 text-base">
+          收工看今日印章 🏅
+        </button>
+        <button onclick="openParentLock('add5min')" class="btn-soft flex-1 rounded-2xl bg-honey/30 border-2 border-honey text-ink font-bold py-3.5 px-4 text-base">
+          家長解鎖再玩 5 分鐘 🔒
+        </button>
+      </div>
+      <p id="rest-waiting-text" class="text-xs text-ink/55">完成 20 秒放鬆後就會出現按鈕喔～</p>
+    </div>
+  </div>
+
+  <!-- 3. 家長鎖數學題彈窗 -->
+  <div id="modal-parent-lock" class="fixed inset-0 z-50 hidden bg-ink/45 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="card-soft rounded-3xl max-w-sm w-full p-6 text-center animate-pop-in">
+      <div class="text-4xl mb-2">🔒</div>
+      <h3 class="font-title font-bold text-xl text-ink mb-1">家長驗證鎖</h3>
+      <p class="text-sm text-ink/65 mb-4">請爸爸媽媽幫忙回答下面的算術題</p>
+      <div class="bg-cream rounded-2xl py-4 px-3 mb-4 border-2 border-ink/10">
+        <span id="lock-question" class="font-letter font-bold text-3xl text-ink">7 + 5 = ?</span>
+      </div>
+      <input id="lock-answer-input" type="number" inputmode="numeric" placeholder="輸入答案" class="w-full text-center text-2xl font-letter font-bold py-3 rounded-2xl border-2 border-skySoft/50 focus:outline-none focus:border-skySoft mb-4 bg-white" />
+      <p id="lock-error" class="hidden text-coralDark font-bold text-sm mb-3">答案不太對喔，請再算一次～</p>
+      <div class="flex gap-3">
+        <button onclick="closeParentLock()" class="btn-soft flex-1 rounded-2xl bg-ink/10 text-ink font-bold py-3">取消</button>
+        <button onclick="verifyParentLock()" class="btn-soft flex-1 rounded-2xl bg-skySoft text-white font-bold py-3">確認</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. 家長百寶箱設定彈窗 -->
+  <div id="modal-parent-settings" class="fixed inset-0 z-50 hidden bg-ink/45 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="card-soft rounded-3xl max-w-lg w-full p-5 sm:p-7 animate-pop-in my-auto max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-title font-bold text-2xl text-ink flex items-center gap-2">🧰 家長百寶箱</h3>
+        <button onclick="closeParentSettings()" class="w-10 h-10 rounded-full bg-ink/10 font-bold text-lg text-ink">✕</button>
+      </div>
+
+      <!-- 學習紀錄摘要 -->
+      <div class="grid grid-cols-3 gap-2 mb-5">
+        <div class="bg-cream rounded-2xl p-3 text-center border border-ink/10">
+          <div class="text-xs text-ink/60 font-bold mb-1">已探索字母</div>
+          <div id="stat-letters" class="font-letter font-bold text-2xl text-sageDark">0/26</div>
+        </div>
+        <div class="bg-cream rounded-2xl p-3 text-center border border-ink/10">
+          <div class="text-xs text-ink/60 font-bold mb-1">獲得星星</div>
+          <div id="stat-stars" class="font-letter font-bold text-2xl text-honeyDark">0</div>
+        </div>
+        <div class="bg-cream rounded-2xl p-3 text-center border border-ink/10">
+          <div class="text-xs text-ink/60 font-bold mb-1">開口練習</div>
+          <div id="stat-speaks" class="font-letter font-bold text-2xl text-coralDark">0</div>
+        </div>
+      </div>
+
+      <!-- 設定選項 -->
+      <div class="space-y-3 mb-5">
+        <!-- 語速 -->
+        <div class="flex items-center justify-between bg-cream p-3 rounded-2xl">
+          <div>
+            <div class="font-bold text-ink text-sm sm:text-base">英文發音語速</div>
+            <div class="text-xs text-ink/60">初學建議使用慢速 0.72x</div>
+          </div>
+          <div class="flex bg-card rounded-xl p-1 border border-ink/10">
+            <button id="btn-rate-slow" onclick="setSpeechRate(0.72)" class="px-3 py-1.5 rounded-lg text-xs font-bold transition">慢速 0.72x</button>
+            <button id="btn-rate-normal" onclick="setSpeechRate(0.92)" class="px-3 py-1.5 rounded-lg text-xs font-bold transition">正常 0.92x</button>
+          </div>
+        </div>
+
+        <!-- 顯示中文提示 -->
+        <label class="flex items-center justify-between bg-cream p-3 rounded-2xl cursor-pointer">
+          <div>
+            <div class="font-bold text-ink text-sm sm:text-base">顯示單字中文提示</div>
+            <div class="text-xs text-ink/60">聽力關卡中是否顯示中文意思</div>
+          </div>
+          <input id="toggle-zh-hint" type="checkbox" onchange="toggleSetting('showZhHint', this.checked)" class="w-6 h-6 accent-sage" />
+        </label>
+
+        <!-- 音效開關 -->
+        <label class="flex items-center justify-between bg-cream p-3 rounded-2xl cursor-pointer">
+          <div>
+            <div class="font-bold text-ink text-sm sm:text-base">柔和遊戲音效</div>
+            <div class="text-xs text-ink/60">點擊音、答對鈴聲與鼓勵音</div>
+          </div>
+          <input id="toggle-sfx" type="checkbox" onchange="toggleSetting('sfxEnabled', this.checked)" class="w-6 h-6 accent-sage" />
+        </label>
+
+        <!-- 中文引導語音 -->
+        <label class="flex items-center justify-between bg-cream p-3 rounded-2xl cursor-pointer">
+          <div>
+            <div class="font-bold text-ink text-sm sm:text-base">中文溫柔引導語音</div>
+            <div class="text-xs text-ink/60">關卡指示與鼓勵用語</div>
+          </div>
+          <input id="toggle-zh-voice" type="checkbox" onchange="toggleSetting('zhVoiceEnabled', this.checked)" class="w-6 h-6 accent-sage" />
+        </label>
+      </div>
+
+      <!-- 工具按鈕 -->
+      <div class="space-y-2.5">
+        <button onclick="previewEyeRest()" class="btn-soft w-full rounded-2xl bg-sage/20 border-2 border-sage text-sageDark font-bold py-3 text-sm sm:text-base">
+          👀 立即預覽 15 分鐘護眼休息畫面
+        </button>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button onclick="resetTimer15Min()" class="btn-soft rounded-2xl bg-skySoft/20 border-2 border-skySoft text-skyDark font-bold py-3 text-sm">
+            🔄 重設 15 分鐘計時
+          </button>
+          <button onclick="confirmResetProgress()" class="btn-soft rounded-2xl bg-coral/20 border-2 border-coral text-coralDark font-bold py-3 text-sm">
+            🗑️ 重置集章進度
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. 完整 26 字母與主題島資料庫（含 Phonics 自然發音提示與易混淆挑戰）
+    ===================================================================== */
+    const LETTERS_DATA = {
+      A: { up: 'A', low: 'a', word: 'Apple', zh: '蘋果', emoji: '🍎', phonics: '字母音 /æ/（嘴巴張大大像吃蘋果）', homophones: ['a', 'ay', 'hey', 'ei', 'apple'] },
+      B: { up: 'B', low: 'b', word: 'Ball', zh: '球', emoji: '⚽', phonics: '字母音 /b/（嘴唇碰一下啵）', homophones: ['b', 'be', 'bee', 'ball'] },
+      C: { up: 'C', low: 'c', word: 'Cat', zh: '貓咪', emoji: '🐱', phonics: '字母音 /k/（輕輕咳嗽 k k k）', homophones: ['c', 'see', 'sea', 'si', 'cat'] },
+      D: { up: 'D', low: 'd', word: 'Dog', zh: '小狗', emoji: '🐶', phonics: '字母音 /d/（舌尖頂一下 d d d）', homophones: ['d', 'dee', 'di', 'dog'] },
+      E: { up: 'E', low: 'e', word: 'Egg', zh: '雞蛋', emoji: '🥚', phonics: '字母音 /ɛ/（嘴巴微開 欸）', homophones: ['e', 'ee', 'egg'] },
+      F: { up: 'F', low: 'f', word: 'Fish', zh: '小魚', emoji: '🐟', phonics: '字母音 /f/（上牙輕咬下唇吹氣）', homophones: ['f', 'ef', 'eff', 'fish'] },
+      G: { up: 'G', low: 'g', word: 'Grape', zh: '葡萄', emoji: '🍇', phonics: '字母音 /g/（喉嚨輕輕 g g g）', homophones: ['g', 'gee', 'ji', 'grape'] },
+      H: { up: 'H', low: 'h', word: 'Hat', zh: '帽子', emoji: '🧢', phonics: '字母音 /h/（像哈氣一樣 h h h）', homophones: ['h', 'aitch', 'hat'] },
+      I: { up: 'I', low: 'i', word: 'Ice cream', zh: '冰淇淋', emoji: '🍦', phonics: '提示：這個單字直接唸字母本音 /aɪ/', homophones: ['i', 'eye', 'aye', 'ice cream', 'ice'] },
+      J: { up: 'J', low: 'j', word: 'Juice', zh: '果汁', emoji: '🧃', phonics: '字母音 /dʒ/', homophones: ['j', 'jay', 'juice'] },
+      K: { up: 'K', low: 'k', word: 'Kite', zh: '風箏', emoji: '🪁', phonics: '字母音 /k/', homophones: ['k', 'kay', 'okay', 'kite'] },
+      L: { up: 'L', low: 'l', word: 'Lion', zh: '獅子', emoji: '🦁', phonics: '字母音 /l/（舌尖翹起來頂上面）', homophones: ['l', 'el', 'ell', 'lion'] },
+      M: { up: 'M', low: 'm', word: 'Milk', zh: '牛奶', emoji: '🥛', phonics: '字母音 /m/（閉嘴哼 嗯～）', homophones: ['m', 'em', 'am', 'milk'] },
+      N: { up: 'N', low: 'n', word: 'Nose', zh: '鼻子', emoji: '👃', phonics: '字母音 /n/（舌尖頂上排牙齒後面）', homophones: ['n', 'en', 'an', 'nose'] },
+      O: { up: 'O', low: 'o', word: 'Orange', zh: '橘子', emoji: '🍊', phonics: '字母音 /ɔ/（嘴巴圓圓 O）', homophones: ['o', 'oh', 'owe', 'orange'] },
+      P: { up: 'P', low: 'p', word: 'Pig', zh: '小豬', emoji: '🐷', phonics: '字母音 /p/（吹出一口氣）', homophones: ['p', 'pee', 'pea', 'pig'] },
+      Q: { up: 'Q', low: 'q', word: 'Queen', zh: '女王', emoji: '👑', phonics: '字母音 /kw/（Q 喜歡跟 U 手牽手）', homophones: ['q', 'cue', 'queue', 'queen'] },
+      R: { up: 'R', low: 'r', word: 'Rain', zh: '下雨', emoji: '🌧️', phonics: '字母音 /r/（舌頭往後捲一下）', homophones: ['r', 'are', 'our', 'rain'] },
+      S: { up: 'S', low: 's', word: 'Sun', zh: '太陽', emoji: '☀️', phonics: '字母音 /s/（像小蛇嘶嘶嘶）', homophones: ['s', 'es', 'ass', 'sun'] },
+      T: { up: 'T', low: 't', word: 'Tree', zh: '大樹', emoji: '🌳', phonics: '字母音 /t/（舌尖輕彈 t t t）', homophones: ['t', 'tea', 'tee', 'tree'] },
+      U: { up: 'U', low: 'u', word: 'Umbrella', zh: '雨傘', emoji: '☂️', phonics: '字母音 /ʌ/（像輕輕嘆氣 啊）', homophones: ['u', 'you', 'yu', 'umbrella'] },
+      V: { up: 'V', low: 'v', word: 'Van', zh: '箱型車', emoji: '🚐', phonics: '字母音 /v/（牙齒輕碰嘴唇會震動喔）', homophones: ['v', 'vee', 'we', 'van'] },
+      W: { up: 'W', low: 'w', word: 'Water', zh: '水', emoji: '💧', phonics: '字母音 /w/（嘴唇嘟起來 w w w）', homophones: ['w', 'double u', 'water'] },
+      X: { up: 'X', low: 'x', word: 'Box', zh: '盒子', emoji: '📦', phonics: '特別提示：X 常常躲在單字尾巴發出 /ks/ 音', homophones: ['x', 'ex', 'eggs', 'box'] },
+      Y: { up: 'Y', low: 'y', word: 'Yellow', zh: '黃色', emoji: '💛', phonics: '字母音 /j/', homophones: ['y', 'why', 'yellow'] },
+      Z: { up: 'Z', low: 'z', word: 'Zebra', zh: '斑馬', emoji: '🦓', phonics: '字母音 /z/（像小蜜蜂嗡嗡嗡）', homophones: ['z', 'zee', 'zed', 'zebra'] },
+    };
+
+    const ISLANDS = [
+      { id: 'apple', name: '蘋果森林', range: 'A–E', letters: ['A', 'B', 'C', 'D', 'E'], color: 'bg-sage', border: 'border-sageDark', emoji: '🍎', stampName: '蘋果探險章', recommended: true },
+      { id: 'zoo', name: '快樂動物園', range: 'F–J', letters: ['F', 'G', 'H', 'I', 'J'], color: 'bg-honey', border: 'border-honeyDark', emoji: '🦁', stampName: '勇敢動物章', recommended: false },
+      { id: 'snack', name: '點心派對島', range: 'K–O', letters: ['K', 'L', 'M', 'N', 'O'], color: 'bg-coral', border: 'border-coralDark', emoji: '🧃', stampName: '美味點心章', recommended: false },
+      { id: 'park', name: '陽光大公園', range: 'P–T', letters: ['P', 'Q', 'R', 'S', 'T'], color: 'bg-skySoft', border: 'border-skyDark', emoji: '☀️', stampName: '陽光活力章', recommended: false },
+      { id: 'rainbow', name: '彩虹魔法村', range: 'U–Z', letters: ['U', 'V', 'W', 'X', 'Y', 'Z'], color: 'bg-lavender', border: 'border-lavenderDark', emoji: '🌈', stampName: '彩虹大師章', recommended: false },
+      { id: 'detective', name: '易混淆偵探島', range: 'b/d · p/q · m/n', letters: [], isSpecial: true, color: 'bg-honey/90', border: 'border-coralDark', emoji: '👑', stampName: '鷹眼小偵探章', recommended: false },
+    ];
+
+    const CONFUSING_PAIRS = [
+      {
+        pair: ['b', 'd'],
+        title: 'b 和 d（床鋪小口訣）',
+        tip: 'b 的大肚子朝右邊，d 的大肚子朝左邊！排在一起像一張小床 bed 🛏️',
+        leftHint: 'b 大肚子朝右 👉',
+        rightHint: '👈 d 大肚子朝左',
+      },
+      {
+        pair: ['p', 'q'],
+        title: 'p 和 q（小氣球口訣）',
+        tip: 'p 的頭朝右邊，q 的頭朝左邊，尾巴都長長地往下垂喔！',
+        leftHint: 'p 圓臉朝右 👉',
+        rightHint: '👈 q 圓臉朝左',
+      },
+      {
+        pair: ['m', 'n'],
+        title: 'm 和 n（彩虹拱門）',
+        tip: 'm 有兩座彩虹門（三隻腳），n 只有一座彩虹門（兩隻腳）！',
+        leftHint: 'm 兩座拱門 🌈🌈',
+        rightHint: 'n 一座拱門 🌈',
+      }
+    ];
+
+    /* =====================================================================
+       2. 應用程式狀態與 LocalStorage 儲存
+    ===================================================================== */
+    const STORAGE_KEY = 'alphabet_island_save_v1';
+    const DEFAULT_SAVE = {
+      stars: 0,
+      stamps: {}, // { apple: '2026/12/26', ... }
+      seenLetters: [],
+      speakCount: 0,
+      settings: {
+        speechRate: 0.72,
+        showZhHint: true,
+        sfxEnabled: true,
+        zhVoiceEnabled: true,
+      }
+    };
+
+    let saveData = loadSave();
+
+    function loadSave() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_SAVE));
+        const parsed = JSON.parse(raw);
+        return {
+          ...JSON.parse(JSON.stringify(DEFAULT_SAVE)),
+          ...parsed,
+          settings: { ...DEFAULT_SAVE.settings, ...(parsed.settings || {}) }
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_SAVE));
+      }
+    }
+
+    function persistSave() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(saveData));
+      } catch (e) {}
+      document.getElementById('header-stars').textContent = saveData.stars;
+    }
+
+    function addStars(n = 1) {
+      saveData.stars += n;
+      persistSave();
+      spawnConfetti(18);
+    }
+
+    /* =====================================================================
+       3. Web Audio API 柔和音效合成 (避免刺耳蜂鳴)
+    ===================================================================== */
+    let audioCtx = null;
+
+    function initAudio() {
+      try {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+      } catch (e) {}
+    }
+
+    function playTone(freq, duration = 0.16, type = 'sine', vol = 0.12, delay = 0) {
+      if (!saveData.settings.sfxEnabled) return;
+      try {
+        initAudio();
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+        gain.gain.setValueAtTime(0.001, audioCtx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(vol, audioCtx.currentTime + delay + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + delay);
+        osc.stop(audioCtx.currentTime + delay + duration + 0.02);
+      } catch (e) {}
+    }
+
+    const sfx = {
+      click: () => playTone(520, 0.09, 'sine', 0.08),
+      correct: () => {
+        playTone(523.25, 0.18, 'triangle', 0.12, 0);
+        playTone(659.25, 0.18, 'triangle', 0.12, 0.09);
+        playTone(783.99, 0.28, 'triangle', 0.14, 0.18);
+      },
+      stamp: () => {
+        playTone(392, 0.16, 'sine', 0.14, 0);
+        playTone(523.25, 0.2, 'triangle', 0.14, 0.1);
+        playTone(659.25, 0.24, 'triangle', 0.14, 0.2);
+        playTone(1046.5, 0.4, 'sine', 0.12, 0.3);
+      },
+      retry: () => {
+        playTone(330, 0.16, 'sine', 0.09, 0);
+        playTone(294, 0.2, 'sine', 0.08, 0.1);
+      }
+    };
+
+    /* =====================================================================
+       4. Web Speech API 雙語語音教學 (en-US + zh-TW 優雅降級)
+    ===================================================================== */
+    function speak(text, lang = 'en-US', customRate = null) {
+      try {
+        if (!('speechSynthesis' in window)) return;
+        if (lang.startsWith('zh') && !saveData.settings.zhVoiceEnabled) return;
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = lang;
+        utter.rate = customRate || (lang.startsWith('en') ? saveData.settings.speechRate : 0.95);
+        utter.pitch = lang.startsWith('zh') ? 1.12 : 1.05;
+        const voices = window.speechSynthesis.getVoices();
+        const match = voices.find(v => v.lang && v.lang.replace('_', '-').toLowerCase().startsWith(lang.toLowerCase().split('-')[0]));
+        if (match) utter.voice = match;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    function speakThen(enText, zhText) {
+      speak(enText, 'en-US');
+      if (zhText && saveData.settings.zhVoiceEnabled) {
+        setTimeout(() => speak(zhText, 'zh-TW'), 1100);
+      }
+    }
+
+    /* =====================================================================
+       5. 護眼 15 分鐘計時器 & 20 秒休息引導
+    ===================================================================== */
+    const TOTAL_SESSION_SEC = 15 * 60;
+    let remainingSec = TOTAL_SESSION_SEC;
+    let timerRunning = false;
+    let warned12Min = false;
+    let timerInterval = null;
+    let restInterval = null;
+
+    function startEyeTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerRunning = true;
+      updateTimerUI();
+      timerInterval = setInterval(() => {
+        if (!timerRunning) return;
+        remainingSec--;
+        if (remainingSec < 0) remainingSec = 0;
+        updateTimerUI();
+
+        // 第 12 分鐘 (剩餘 3 分鐘 = 180 秒) 溫柔提醒
+        if (remainingSec === 180 && !warned12Min) {
+          warned12Min = true;
+          document.getElementById('banner-12min').classList.remove('hidden');
+          speak('再過 3 分鐘就要讓眼睛休息囉，把這一關玩完剛剛好！', 'zh-TW');
+        }
+
+        // 第 15 分鐘自動護眼休息畫面
+        if (remainingSec === 0) {
+          triggerEyeRest();
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const m = Math.floor(remainingSec / 60);
+      const s = remainingSec % 60;
+      document.getElementById('timer-display').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      const pct = (remainingSec / TOTAL_SESSION_SEC) * 100;
+      const bar = document.getElementById('timer-progress-bar');
+      bar.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+      if (remainingSec <= 180) {
+        bar.className = 'h-full bg-coral rounded-full transition-all duration-700';
+        document.getElementById('timer-sun-icon').textContent = '🌅';
+      } else {
+        bar.className = 'h-full bg-honey rounded-full transition-all duration-700';
+        document.getElementById('timer-sun-icon').textContent = '☀️';
+      }
+    }
+
+    function triggerEyeRest() {
+      timerRunning = false;
+      document.getElementById('banner-12min').classList.add('hidden');
+      const modal = document.getElementById('modal-eye-rest');
+      modal.classList.remove('hidden');
+      document.getElementById('rest-action-buttons').classList.add('hidden');
+      document.getElementById('rest-waiting-text').classList.remove('hidden');
+
+      let restSec = 20;
+      document.getElementById('rest-countdown').textContent = restSec;
+      document.getElementById('rest-progress-bar').style.width = '100%';
+      speak('眼睛休息時間到囉！請跟著小熊一起看遠方，慢慢眨眨眼二十秒吧！', 'zh-TW');
+
+      if (restInterval) clearInterval(restInterval);
+      restInterval = setInterval(() => {
+        restSec--;
+        document.getElementById('rest-countdown').textContent = Math.max(0, restSec);
+        document.getElementById('rest-progress-bar').style.width = `${(Math.max(0, restSec) / 20) * 100}%`;
+        if (restSec === 10) {
+          document.getElementById('rest-guide-tip').textContent = '✨ 做得很好！輕輕閉上眼睛再打開，眨眨眼～';
+        }
+        if (restSec <= 0) {
+          clearInterval(restInterval);
+          sfx.correct();
+          document.getElementById('rest-action-buttons').classList.remove('hidden');
+          document.getElementById('rest-action-buttons').classList.add('flex');
+          document.getElementById('rest-waiting-text').classList.add('hidden');
+          speak('眼睛充電完成囉！你可以收工看今日印章，或請爸爸媽媽幫忙解鎖。', 'zh-TW');
+        }
+      }, 1000);
+    }
+
+    function finishRestAndViewPassport() {
+      document.getElementById('modal-eye-rest').classList.add('hidden');
+      showPassport();
+    }
+
+    /* =====================================================================
+       6. 家長鎖與家長百寶箱
+    ===================================================================== */
+    let lockPurpose = 'settings';
+    let lockExpected = 12;
+
+    function openParentLock(purpose) {
+      sfx.click();
+      lockPurpose = purpose;
+      const a = 3 + Math.floor(Math.random() * 8);
+      const b = 2 + Math.floor(Math.random() * 7);
+      lockExpected = a + b;
+      document.getElementById('lock-question').textContent = `${a} + ${b} = ?`;
+      document.getElementById('lock-answer-input').value = '';
+      document.getElementById('lock-error').classList.add('hidden');
+      document.getElementById('modal-parent-lock').classList.remove('hidden');
+    }
+
+    function closeParentLock() {
+      document.getElementById('modal-parent-lock').classList.add('hidden');
+    }
+
+    function verifyParentLock() {
+      const val = parseInt(document.getElementById('lock-answer-input').value, 10);
+      if (val === lockExpected) {
+        sfx.correct();
+        closeParentLock();
+        if (lockPurpose === 'settings') {
+          openParentSettings();
+        } else if (lockPurpose === 'add5min') {
+          document.getElementById('modal-eye-rest').classList.add('hidden');
+          remainingSec = 5 * 60;
+          warned12Min = true;
+          timerRunning = true;
+          updateTimerUI();
+          showToast('已延長 5 分鐘囉，記得保持距離！');
+        }
+      } else {
+        sfx.retry();
+        document.getElementById('lock-error').classList.remove('hidden');
+      }
+    }
+
+    function openParentSettings() {
+      document.getElementById('stat-letters').textContent = `${saveData.seenLetters.length}/26`;
+      document.getElementById('stat-stars').textContent = saveData.stars;
+      document.getElementById('stat-speaks').textContent = saveData.speakCount;
+
+      document.getElementById('toggle-zh-hint').checked = saveData.settings.showZhHint;
+      document.getElementById('toggle-sfx').checked = saveData.settings.sfxEnabled;
+      document.getElementById('toggle-zh-voice').checked = saveData.settings.zhVoiceEnabled;
+      updateRateButtons();
+      document.getElementById('modal-parent-settings').classList.remove('hidden');
+    }
+
+    function closeParentSettings() {
+      document.getElementById('modal-parent-settings').classList.add('hidden');
+    }
+
+    function updateRateButtons() {
+      const slow = document.getElementById('btn-rate-slow');
+      const norm = document.getElementById('btn-rate-normal');
+      if (saveData.settings.speechRate <= 0.75) {
+        slow.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-sage text-white';
+        norm.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-ink/60';
+      } else {
+        norm.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-sage text-white';
+        slow.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-ink/60';
+      }
+    }
+
+    function setSpeechRate(rate) {
+      saveData.settings.speechRate = rate;
+      persistSave();
+      updateRateButtons();
+      speak('Apple', 'en-US');
+    }
+
+    function toggleSetting(key, val) {
+      saveData.settings[key] = val;
+      persistSave();
+    }
+
+    function previewEyeRest() {
+      closeParentSettings();
+      triggerEyeRest();
+    }
+
+    function resetTimer15Min() {
+      remainingSec = TOTAL_SESSION_SEC;
+      warned12Min = false;
+      timerRunning = true;
+      updateTimerUI();
+      document.getElementById('banner-12min').classList.add('hidden');
+      showToast('已重設 15 分鐘護眼計時器');
+    }
+
+    let resetConfirmPending = false;
+    function confirmResetProgress() {
+      if (!resetConfirmPending) {
+        resetConfirmPending = true;
+        showToast('再點一次「重置集章進度」確認清除');
+        setTimeout(() => { resetConfirmPending = false; }, 4000);
+        return;
+      }
+      saveData = JSON.parse(JSON.stringify(DEFAULT_SAVE));
+      persistSave();
+      resetConfirmPending = false;
+      closeParentSettings();
+      goHome();
+      showToast('已重置所有學習與集章進度');
+    }
+
+    /* =====================================================================
+       7. 啟動與共用工具（Toast、紙花動畫）
+    ===================================================================== */
+    function startAdventure() {
+      initAudio();
+      sfx.correct();
+      document.getElementById('modal-welcome').classList.add('hidden');
+      startEyeTimer();
+      goHome();
+      speak('歡迎來到字母探險島！今天想先去哪一座島探險呢？', 'zh-TW');
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-content').textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.add('hidden'), 2600);
+    }
+
+    // 柔和紙花星星
+    let confettiParticles = [];
+    let confettiAnimating = false;
+
+    function spawnConfetti(count = 24) {
+      const canvas = document.getElementById('confetti-canvas');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#E8B552', '#6CA679', '#E28575', '#5C9EC4', '#9382BC'];
+      for (let i = 0; i < count; i++) {
+        confettiParticles.push({
+          x: window.innerWidth / 2 + (Math.random() - 0.5) * 180,
+          y: window.innerHeight * 0.45,
+          vx: (Math.random() - 0.5) * 10,
+          vy: -6 - Math.random() * 8,
+          size: 7 + Math.random() * 7,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          life: 1,
+          rot: Math.random() * Math.PI,
+        });
+      }
+      if (!confettiAnimating) animateConfetti();
+    }
+
+    function animateConfetti() {
+      confettiAnimating = true;
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      confettiParticles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.25;
+        p.rot += 0.08;
+        p.life -= 0.018;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+        ctx.restore();
+      });
+      confettiParticles = confettiParticles.filter(p => p.life > 0);
+      if (confettiParticles.length > 0) {
+        requestAnimationFrame(animateConfetti);
+      } else {
+        confettiAnimating = false;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    /* =====================================================================
+       8. 視圖渲染：首頁地圖、點讀牆、集章護照
+    ===================================================================== */
+    const stage = document.getElementById('app-stage');
+
+    function goHome() {
+      sfx.click();
+      stopRecognition();
+      const cardsHtml = ISLANDS.map(island => {
+        const hasStamp = !!saveData.stamps[island.id];
+        return `
+          <button onclick="openIsland('${island.id}')" class="btn-soft relative text-left rounded-3xl p-4 sm:p-5 ${island.color} text-white border-b-4 ${island.border} flex flex-col justify-between min-h-[140px] sm:min-h-[155px] overflow-hidden">
+            ${island.recommended && !hasStamp ? `<span class="absolute top-2.5 right-2.5 bg-card text-sageDark text-[11px] font-bold px-2.5 py-1 rounded-full shadow-sm">今日推薦 ⭐</span>` : ''}
+            ${hasStamp ? `<span class="absolute top-2.5 right-2.5 bg-card text-ink text-xs font-bold px-2.5 py-1 rounded-full shadow-sm">已蓋章 ✅</span>` : ''}
+            <div class="text-4xl sm:text-5xl mb-2">${island.emoji}</div>
+            <div>
+              <div class="font-title font-bold text-xl sm:text-2xl leading-snug drop-shadow-sm">${island.name}</div>
+              <div class="font-letter text-sm sm:text-base opacity-95 mt-0.5">${island.range}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      stage.innerHTML = `
+        <div class="animate-pop-in flex flex-col gap-5">
+          <!-- 歡迎標語 -->
+          <div class="text-center max-w-2xl mx-auto">
+            <h2 class="font-title font-bold text-2xl sm:text-3xl text-ink mb-1">今天想去哪一座島探險呢？</h2>
+            <p class="text-ink/70 text-sm sm:text-base font-bold">
+              今日推薦：從第一座島開始，一天一座剛剛好！
+            </p>
+          </div>
+
+          <!-- 6 座主題探險島 -->
+          <div class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5">
+            ${cardsHtml}
+          </div>
+
+          <!-- 底部兩大功能按鈕：點讀牆 & 集章護照 -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mt-1">
+            <button onclick="showPosterWall()" class="btn-soft rounded-3xl bg-card border-2 border-skySoft/50 p-4 flex items-center justify-center gap-3 text-ink">
+              <span class="text-4xl">🔊</span>
+              <div class="text-left">
+                <div class="font-title font-bold text-lg sm:text-xl text-skyDark">字母點讀牆（A–Z）</div>
+                <div class="text-xs text-ink/65">會說話的掛圖，點哪個唸哪個</div>
+              </div>
+            </button>
+            <button onclick="showPassport()" class="btn-soft rounded-3xl bg-card border-2 border-lavender/50 p-4 flex items-center justify-center gap-3 text-ink">
+              <span class="text-4xl">🏅</span>
+              <div class="text-left">
+                <div class="font-title font-bold text-lg sm:text-xl text-lavenderDark">我的集章護照</div>
+                <div class="text-xs text-ink/65">已收集 ${Object.keys(saveData.stamps).length} / 6 個專屬印章</div>
+              </div>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function showPosterWall() {
+      sfx.click();
+      const keys = Object.keys(LETTERS_DATA);
+      const grid = keys.map(k => {
+        const item = LETTERS_DATA[k];
+        return `
+          <button onclick="playPosterLetter('${k}')" class="btn-soft rounded-2xl bg-card border-2 border-ink/10 hover:border-skySoft p-2.5 sm:p-3 flex flex-col items-center justify-center gap-1 min-h-[96px]">
+            <span class="font-letter font-bold text-2xl sm:text-3xl text-ink leading-none">${item.up} <span class="text-sageDark">${item.low}</span></span>
+            <span class="text-2xl">${item.emoji}</span>
+            <span class="font-letter text-[11px] sm:text-xs text-ink/70 font-bold">${item.word}</span>
+          </button>
+        `;
+      }).join('');
+
+      stage.innerHTML = `
+        <div class="animate-pop-in flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <button onclick="goHome()" class="btn-soft min-h-[48px] px-4 rounded-2xl bg-card border-2 border-ink/10 font-bold text-ink">← 回地圖</button>
+            <h2 class="font-title font-bold text-xl sm:text-2xl text-ink">🔊 字母點讀牆</h2>
+            <div class="w-20"></div>
+          </div>
+
+          <div id="poster-preview" class="card-soft rounded-3xl p-4 sm:p-5 flex items-center justify-center gap-4 min-h-[96px]">
+            <span class="text-4xl">👆</span>
+            <p class="font-bold text-ink/75 text-base sm:text-lg">點點看下面的字母卡，聽聽怎麼唸吧！</p>
+          </div>
+
+          <div class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 gap-2.5 sm:gap-3">
+            ${grid}
+          </div>
+        </div>
+      `;
+    }
+
+    function playPosterLetter(k) {
+      sfx.click();
+      const item = LETTERS_DATA[k];
+      if (!saveData.seenLetters.includes(k)) {
+        saveData.seenLetters.push(k);
+        persistSave();
+      }
+      document.getElementById('poster-preview').innerHTML = `
+        <span class="text-5xl animate-pop-in">${item.emoji}</span>
+        <div class="text-left">
+          <div class="font-letter font-bold text-2xl sm:text-3xl text-ink">${item.up} ${item.low} &nbsp;·&nbsp; <span class="text-skyDark">${item.word}</span> <span class="text-base text-ink/65">(${item.zh})</span></div>
+          <div class="text-xs sm:text-sm text-sageDark font-bold">${item.phonics}</div>
+        </div>
+      `;
+      speak(`${item.up}. ${item.word}`, 'en-US');
+    }
+
+    function showPassport() {
+      sfx.click();
+      const stampCount = Object.keys(saveData.stamps).length;
+      const todayStr = new Date().toLocaleDateString('zh-TW');
+
+      const stampsHtml = ISLANDS.map(island => {
+        const earnedDate = saveData.stamps[island.id];
+        return `
+          <div class="rounded-3xl p-4 flex flex-col items-center justify-center text-center border-3 ${earnedDate ? 'bg-card border-honey shadow-sm' : 'bg-cream/60 border-dashed border-ink/25'}">
+            <div class="w-20 h-20 rounded-full flex items-center justify-center text-4xl mb-2 ${earnedDate ? island.color + ' text-white animate-stamp shadow-md' : 'bg-ink/5 grayscale opacity-45'}">
+              ${island.emoji}
+            </div>
+            <div class="font-title font-bold text-sm sm:text-base text-ink">${island.stampName}</div>
+            <div class="text-xs text-ink/60 mt-0.5">${earnedDate ? `獲得日：${earnedDate}` : '尚未獲得'}</div>
+          </div>
+        `;
+      }).join('');
+
+      const certHtml = stampCount >= 3 ? `
+        <div id="certificate-printable" class="card-soft rounded-3xl p-6 sm:p-8 text-center border-4 border-honey bg-cream mt-4">
+          <div class="text-5xl mb-2">🎓✨</div>
+          <h3 class="font-title font-bold text-2xl sm:text-3xl text-honeyDark mb-1">小小英語探險家獎狀</h3>
+          <p class="text-ink/80 font-bold text-base sm:text-lg mb-4">
+            恭喜你勇敢完成字母探險任務，收集了 <span class="text-coralDark text-xl">${stampCount}</span> 個印章與 <span class="text-honeyDark text-xl">${saveData.stars}</span> 顆閃亮星星！
+          </p>
+          <div class="text-sm text-ink/60 mb-5">頒發日期：${todayStr}</div>
+          <button onclick="window.print()" class="no-print btn-soft px-6 py-3 rounded-2xl bg-honey text-white font-bold text-base">
+            🖨️ 列印 / 儲存紀念獎狀
+          </button>
+        </div>
+      ` : `
+        <div class="bg-card/80 border-2 border-dashed border-honey/60 rounded-2xl p-4 text-center text-sm font-bold text-ink/70 mt-2">
+          ✨ 再收集 ${3 - stampCount} 個印章，就能解鎖「小小英語探險家獎狀」喔！
+        </div>
+      `;
+
+      stage.innerHTML = `
+        <div class="animate-pop-in flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <button onclick="goHome()" class="btn-soft min-h-[48px] px-4 rounded-2xl bg-card border-2 border-ink/10 font-bold text-ink">← 回地圖</button>
+            <h2 class="font-title font-bold text-xl sm:text-2xl text-ink">🏅 我的集章護照</h2>
+            <div class="w-20"></div>
+          </div>
+
+          <div class="passport-stitch rounded-3xl p-4 sm:p-6">
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
+              ${stampsHtml}
+            </div>
+            ${certHtml}
+          </div>
+
+          <button onclick="sayGoodbye()" class="btn-soft w-full rounded-2xl bg-sage text-white font-bold text-lg py-4">
+            今天學得很棒，明天再來玩！👋
+          </button>
+        </div>
+      `;
+    }
+
+    function sayGoodbye() {
+      sfx.correct();
+      spawnConfetti(26);
+      speak('今天學得很棒喔！我們明天再來字母探險島玩，拜拜！', 'zh-TW');
+      showToast('今日學習完成，幫自己拍拍手 👏');
+    }
+
+    /* =====================================================================
+       9. 主題島內四大關卡邏輯
+    ===================================================================== */
+    let currentIsland = null;
+    let currentStep = 0; // 0: 認識屋, 1: 聽音找精靈, 2: 大小寫配對, 3: 聽力挑單字
+    let exploreIndex = 0;
+    let activeRecognition = null;
+    let speakFailCount = 0;
+
+    function openIsland(islandId) {
+      sfx.click();
+      currentIsland = ISLANDS.find(i => i.id === islandId);
+      if (!currentIsland) return;
+      if (currentIsland.isSpecial) {
+        startDetectiveIsland();
+        return;
+      }
+      currentStep = 0;
+      exploreIndex = 0;
+      renderIslandShell();
+    }
+
+    function renderIslandShell() {
+      const steps = ['認識屋', '找精靈', '配對樂', '挑單字'];
+      const dots = steps.map((label, idx) => `
+        <button onclick="jumpToStep(${idx})" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition ${currentStep === idx ? currentIsland.color + ' text-white shadow-sm' : 'bg-card text-ink/60 border border-ink/10'}">
+          <span>${idx + 1}</span>
+          <span class="hidden sm:inline">${label}</span>
+        </button>
+      `).join('');
+
+      stage.innerHTML = `
+        <div class="animate-pop-in flex flex-col gap-4 flex-1">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button onclick="goHome()" class="btn-soft min-h-[46px] px-3.5 rounded-2xl bg-card border-2 border-ink/10 font-bold text-ink text-sm">← 回地圖</button>
+            <div class="flex items-center gap-1.5">${dots}</div>
+            <div class="font-title font-bold text-ink text-sm sm:text-base flex items-center gap-1">
+              <span>${currentIsland.emoji}</span>
+              <span class="hidden sm:inline">${currentIsland.name}</span>
+            </div>
+          </div>
+          <div id="island-game-body" class="flex-1 flex flex-col"></div>
+        </div>
+      `;
+
+      if (currentStep === 0) renderStepExplore();
+      else if (currentStep === 1) renderStepListenLetter();
+      else if (currentStep === 2) renderStepMatchCase();
+      else if (currentStep === 3) renderStepListenWord();
+    }
+
+    function jumpToStep(idx) {
+      sfx.click();
+      stopRecognition();
+      currentStep = idx;
+      renderIslandShell();
+    }
+
+    /* ---------- 關卡 1：探險認識屋 (語音發音 + 麥克風跟讀 + 手指描寫畫板) ---------- */
+    function renderStepExplore() {
+      const k = currentIsland.letters[exploreIndex];
+      const item = LETTERS_DATA[k];
+      speakFailCount = 0;
+
+      if (!saveData.seenLetters.includes(k)) {
+        saveData.seenLetters.push(k);
+        persistSave();
+      }
+
+      const body = document.getElementById('island-game-body');
+      body.innerHTML = `
+        <div class="card-soft rounded-3xl p-4 sm:p-7 flex flex-col items-center text-center gap-4">
+          <div class="text-xs font-bold text-ink/55 tracking-wide">
+            第 ${exploreIndex + 1} / ${currentIsland.letters.length} 個字母 · 點按鈕一起唸唸看
+          </div>
+
+          <!-- 超大字母與圖示 -->
+          <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-8">
+            <div class="font-letter font-bold text-7xl sm:text-8xl leading-none text-ink tracking-wide">
+              ${item.up} <span class="text-sageDark">${item.low}</span>
+            </div>
+            <div class="flex flex-col items-center">
+              <div class="text-6xl sm:text-7xl animate-gentle-bounce">${item.emoji}</div>
+              <div class="font-letter font-bold text-2xl sm:text-3xl text-skyDark mt-1">${item.word}</div>
+              <div class="text-sm font-bold text-ink/70">${item.zh}</div>
+            </div>
+          </div>
+
+          <!-- 自然發音小撇步 -->
+          <div class="bg-forestRest/60 border-2 border-sage/35 rounded-2xl px-4 py-2 text-sm sm:text-base font-bold text-ink/85">
+            💡 ${item.phonics}
+          </div>
+
+          <!-- 語音互動按鈕列 -->
+          <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 w-full">
+            <button onclick="speak('${item.up}', 'en-US')" class="btn-soft flex-1 min-w-[130px] rounded-2xl bg-skySoft text-white font-bold py-3.5 px-4 text-sm sm:text-base">
+              🔊 聽字母名
+            </button>
+            <button onclick="speak('${item.word}', 'en-US', 0.7)" class="btn-soft flex-1 min-w-[140px] rounded-2xl bg-sage text-white font-bold py-3.5 px-4 text-sm sm:text-base">
+              🐢 慢速聽單字
+            </button>
+            <button id="btn-mic" onclick="startSpeakPractice('${k}')" class="relative btn-soft flex-1 min-w-[150px] rounded-2xl bg-coral text-white font-bold py-3.5 px-4 text-sm sm:text-base">
+              🎤 跟我唸唸看
+            </button>
+          </div>
+
+          <!-- 友善備案按鈕（當麥克風不支援或兩次未果時自動凸顯） -->
+          <div id="speak-feedback" class="hidden w-full max-w-md bg-honey/25 border-2 border-honey rounded-2xl p-3 text-center font-bold text-sm text-ink"></div>
+          <button id="btn-manual-clap" onclick="completeSpeakManually()" class="hidden btn-soft rounded-2xl bg-honey text-white font-bold py-3 px-6 text-sm sm:text-base">
+            👏 我大聲唸完囉！（拍拍手）
+          </button>
+
+          <!-- 手指描一描開關 -->
+          <button onclick="toggleTracePad('${item.up}')" class="btn-soft rounded-2xl bg-lavender/20 border-2 border-lavender/50 text-lavenderDark font-bold py-2.5 px-5 text-sm sm:text-base">
+            ✍️ 手指描一描小畫板
+          </button>
+
+          <!-- 隱藏式描寫 Canvas -->
+          <div id="trace-pad-wrap" class="hidden w-full max-w-sm bg-cream border-3 border-lavender/40 rounded-3xl p-3 flex flex-col items-center gap-2">
+            <canvas id="trace-canvas" class="draw-pad w-full h-48 bg-white rounded-2xl border-2 border-ink/10"></canvas>
+            <div class="flex gap-2 w-full">
+              <button onclick="clearTracePad('${item.up}')" class="btn-soft min-h-[44px] flex-1 rounded-xl bg-ink/10 text-ink font-bold text-sm">重寫</button>
+              <button onclick="finishTracePad()" class="btn-soft min-h-[44px] flex-1 rounded-xl bg-sage text-white font-bold text-sm">我寫好囉 ⭐</button>
+            </div>
+          </div>
+
+          <!-- 切換字母 / 進入下一關 -->
+          <div class="flex items-center justify-between w-full pt-2 border-t-2 border-ink/5">
+            <button onclick="navExplore(-1)" ${exploreIndex === 0 ? 'disabled' : ''} class="btn-soft min-h-[50px] px-5 rounded-2xl bg-card border-2 border-ink/15 font-bold text-ink ${exploreIndex === 0 ? 'opacity-40' : ''}">
+              ← 上一個
+            </button>
+            ${exploreIndex < currentIsland.letters.length - 1
+              ? `<button onclick="navExplore(1)" class="btn-soft min-h-[50px] px-6 rounded-2xl bg-honey text-white font-bold">下一個 →</button>`
+              : `<button onclick="jumpToStep(1)" class="btn-soft min-h-[50px] px-6 rounded-2xl bg-sage text-white font-bold">去玩「聽音找精靈」 🎮</button>`
+            }
+          </div>
+        </div>
+      `;
+
+      setTimeout(() => speak(`${item.up}. ${item.word}`, 'en-US'), 250);
+    }
+
+    function navExplore(delta) {
+      sfx.click();
+      stopRecognition();
+      exploreIndex = Math.max(0, Math.min(currentIsland.letters.length - 1, exploreIndex + delta));
+      renderStepExplore();
+    }
+
+    function stopRecognition() {
+      try {
+        if (activeRecognition) activeRecognition.stop();
+      } catch (e) {}
+      activeRecognition = null;
+    }
+
+    function startSpeakPractice(letterKey) {
+      initAudio();
+      sfx.click();
+      const item = LETTERS_DATA[letterKey];
+      const fb = document.getElementById('speak-feedback');
+      const micBtn = document.getElementById('btn-mic');
+      const manualBtn = document.getElementById('btn-manual-clap');
+
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        fb.classList.remove('hidden');
+        fb.textContent = '這個瀏覽器沒有開啟麥克風功能，唸完直接點下面拍拍手按鈕也可以過關喔！';
+        manualBtn.classList.remove('hidden');
+        return;
+      }
+
+      try {
+        stopRecognition();
+        const rec = new SR();
+        activeRecognition = rec;
+        rec.lang = 'en-US';
+        rec.interimResults = false;
+        rec.maxAlternatives = 3;
+
+        micBtn.classList.add('mic-pulse');
+        micBtn.textContent = '👂 正在聽你唸...';
+        fb.classList.remove('hidden');
+        fb.textContent = `請大聲唸出「${item.up}」或「${item.word}」`;
+
+        rec.onresult = (event) => {
+          const transcripts = [];
+          for (let i = 0; i < event.results[0].length; i++) {
+            transcripts.push(event.results[0][i].transcript.trim().toLowerCase());
+          }
+          const targetWord = item.word.toLowerCase();
+          const matched = transcripts.some(t =>
+            t.includes(targetWord) ||
+            t === letterKey.toLowerCase() ||
+            item.homophones.some(h => t.includes(h))
+          );
+          micBtn.classList.remove('mic-pulse');
+          micBtn.textContent = '🎤 跟我唸唸看';
+
+          if (matched) {
+            sfx.correct();
+            saveData.speakCount++;
+            addStars(1);
+            fb.textContent = `太棒了！你唸得超標準！送你一顆星星 ⭐`;
+            speak('太棒了！你唸得超標準！', 'zh-TW');
+            manualBtn.classList.add('hidden');
+          } else {
+            speakFailCount++;
+            sfx.retry();
+            fb.textContent = `我聽到了「${transcripts[0] || ''}」，再試一次看看～`;
+            if (speakFailCount >= 2) manualBtn.classList.remove('hidden');
+          }
+        };
+
+        rec.onerror = () => {
+          micBtn.classList.remove('mic-pulse');
+          micBtn.textContent = '🎤 跟我唸唸看';
+          speakFailCount++;
+          fb.textContent = '沒關係，麥克風有點害羞～唸完可以按下面拍拍手喔！';
+          manualBtn.classList.remove('hidden');
+        };
+
+        rec.onend = () => {
+          micBtn.classList.remove('mic-pulse');
+          micBtn.textContent = '🎤 跟我唸唸看';
+        };
+
+        rec.start();
+      } catch (e) {
+        fb.classList.remove('hidden');
+        fb.textContent = '直接大聲唸完，點下面拍拍手也可以喔！';
+        manualBtn.classList.remove('hidden');
+      }
+    }
+
+    function completeSpeakManually() {
+      sfx.correct();
+      saveData.speakCount++;
+      addStars(1);
+      showToast('好棒的聲音！送你一顆鼓勵星星 ⭐');
+      speak('好棒喔！幫自己拍拍手！', 'zh-TW');
+      const manualBtn = document.getElementById('btn-manual-clap');
+      if (manualBtn) manualBtn.classList.add('hidden');
+    }
+
+    /* 手指描寫小畫板 Canvas */
+    let isDrawing = false;
+    function toggleTracePad(char) {
+      sfx.click();
+      const wrap = document.getElementById('trace-pad-wrap');
+      wrap.classList.toggle('hidden');
+      if (!wrap.classList.contains('hidden')) {
+        setupTraceCanvas(char);
+      }
+    }
+
+    function setupTraceCanvas(char) {
+      const canvas = document.getElementById('trace-canvas');
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width || 300;
+      canvas.height = rect.height || 192;
+      drawGuideLetter(canvas, char);
+
+      const getPos = (e) => {
+        const r = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: clientX - r.left, y: clientY - r.top };
+      };
+
+      const ctx = canvas.getContext('2d');
+      const startDraw = (e) => {
+        e.preventDefault();
+        isDrawing = true;
+        const pos = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(pos.x, pos.y);
+      };
+      const moveDraw = (e) => {
+        if (!isDrawing) return;
+        e.preventDefault();
+        const pos = getPos(e);
+        ctx.lineTo(pos.x, pos.y);
+        ctx.strokeStyle = '#6CA679';
+        ctx.lineWidth = 14;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.stroke();
+      };
+      const endDraw = () => { isDrawing = false; };
+
+      canvas.onmousedown = startDraw;
+      canvas.onmousemove = moveDraw;
+      canvas.onmouseup = endDraw;
+      canvas.ontouchstart = startDraw;
+      canvas.ontouchmove = moveDraw;
+      canvas.ontouchend = endDraw;
+    }
+
+    function drawGuideLetter(canvas, char) {
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.font = 'bold 130px Andika, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = 'rgba(59, 61, 57, 0.12)';
+      ctx.fillText(char, canvas.width / 2, canvas.height / 2 + 8);
+    }
+
+    function clearTracePad(char) {
+      sfx.click();
+      drawGuideLetter(document.getElementById('trace-canvas'), char);
+    }
+
+    function finishTracePad() {
+      sfx.correct();
+      addStars(1);
+      showToast('寫得好漂亮喔！獲得星星 ⭐');
+      document.getElementById('trace-pad-wrap').classList.add('hidden');
+    }
+
+    /* ---------- 關卡 2：聽音找精靈 ---------- */
+    let listenPool = [];
+    let listenTarget = null;
+    let listenScore = 0;
+
+    function renderStepListenLetter() {
+      listenPool = [...currentIsland.letters].sort(() => Math.random() - 0.5).slice(0, 3);
+      listenScore = 0;
+      nextListenQuestion();
+    }
+
+    function nextListenQuestion() {
+      if (listenScore >= 3) {
+        sfx.correct();
+        jumpToStep(2);
+        return;
+      }
+      listenTarget = listenPool[listenScore];
+      const distractors = currentIsland.letters.filter(l => l !== listenTarget).sort(() => Math.random() - 0.5).slice(0, 2);
+      const options = [listenTarget, ...distractors].sort(() => Math.random() - 0.5);
+      const colors = ['bg-skySoft', 'bg-sage', 'bg-lavender'];
+
+      document.getElementById('island-game-body').innerHTML = `
+        <div class="card-soft rounded-3xl p-5 sm:p-8 flex flex-col items-center text-center gap-6">
+          <div class="text-sm font-bold text-ink/60">聽音找精靈 · 第 ${listenScore + 1} / 3 題</div>
+          <h3 class="font-title font-bold text-2xl sm:text-3xl text-ink">哪一個精靈是剛剛唸的字母呢？</h3>
+          <button onclick="speak('${listenTarget}', 'en-US')" class="btn-soft rounded-full bg-honey text-white font-bold px-8 py-4 text-xl flex items-center gap-2">
+            <span>🔊</span>
+            <span>再聽一次</span>
+          </button>
+          <div class="grid grid-cols-3 gap-3 sm:gap-6 w-full max-w-lg">
+            ${options.map((opt, idx) => `
+              <button onclick="checkListenLetter(this, '${opt}')" class="btn-soft aspect-square rounded-full ${colors[idx]} text-white font-letter font-bold text-5xl sm:text-6xl flex items-center justify-center shadow-md">
+                ${opt}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+      setTimeout(() => speak(listenTarget, 'en-US'), 250);
+    }
+
+    function checkListenLetter(btn, picked) {
+      if (picked === listenTarget) {
+        sfx.correct();
+        addStars(1);
+        listenScore++;
+        showToast('答對了！你好厲害 ⭐');
+        setTimeout(nextListenQuestion, 650);
+      } else {
+        sfx.retry();
+        btn.classList.add('animate-gentle-shake');
+        setTimeout(() => btn.classList.remove('animate-gentle-shake'), 450);
+        showToast(`這是 ${picked} 喔，再聽一次 ${listenTarget}`);
+        speakThen(picked, `這是 ${picked}，我們再聽一次正確答案`);
+        setTimeout(() => speak(listenTarget, 'en-US'), 2800);
+      }
+    }
+
+    /* ---------- 關卡 3：大小寫配對樂 ---------- */
+    let matchSelectedUp = null;
+    let matchedCount = 0;
+
+    function renderStepMatchCase() {
+      const letters = currentIsland.letters.slice(0, 4);
+      const shuffledLow = [...letters].sort(() => Math.random() - 0.5);
+      matchSelectedUp = null;
+      matchedCount = 0;
+
+      document.getElementById('island-game-body').innerHTML = `
+        <div class="card-soft rounded-3xl p-5 sm:p-7 flex flex-col items-center gap-5">
+          <div class="text-center">
+            <h3 class="font-title font-bold text-2xl text-ink">大小寫配對樂</h3>
+            <p class="text-sm text-ink/65 font-bold mt-1">先點左邊的大寫，再幫它找右邊的小寫好朋友！</p>
+          </div>
+          <div class="grid grid-cols-2 gap-6 sm:gap-12 w-full max-w-md">
+            <div class="flex flex-col gap-3">
+              ${letters.map(l => `
+                <button id="up-${l}" onclick="pickMatchUp('${l}')" class="btn-soft rounded-2xl bg-skySoft/20 border-3 border-skySoft text-skyDark font-letter font-bold text-4xl py-3">
+                  ${l}
+                </button>
+              `).join('')}
+            </div>
+            <div class="flex flex-col gap-3">
+              ${shuffledLow.map(l => `
+                <button id="low-${l}" onclick="pickMatchLow('${l}')" class="btn-soft rounded-2xl bg-sage/20 border-3 border-sage text-sageDark font-letter font-bold text-4xl py-3">
+                  ${l.toLowerCase()}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function pickMatchUp(l) {
+      sfx.click();
+      speak(l, 'en-US');
+      document.querySelectorAll('[id^="up-"]').forEach(el => el.classList.remove('ring-4', 'ring-honey'));
+      const btn = document.getElementById(`up-${l}`);
+      if (btn && !btn.disabled) {
+        matchSelectedUp = l;
+        btn.classList.add('ring-4', 'ring-honey');
+      }
+    }
+
+    function pickMatchLow(l) {
+      if (!matchSelectedUp) {
+        showToast('請先點左邊的大寫字母喔！');
+        return;
+      }
+      if (l === matchSelectedUp) {
+        sfx.correct();
+        addStars(1);
+        const upBtn = document.getElementById(`up-${l}`);
+        const lowBtn = document.getElementById(`low-${l}`);
+        upBtn.disabled = true;
+        lowBtn.disabled = true;
+        upBtn.className = 'rounded-2xl bg-honey/30 border-2 border-honey text-honeyDark font-letter font-bold text-4xl py-3 opacity-60';
+        lowBtn.className = 'rounded-2xl bg-honey/30 border-2 border-honey text-honeyDark font-letter font-bold text-4xl py-3 opacity-60';
+        upBtn.textContent = '⭐';
+        lowBtn.textContent = '⭐';
+        matchSelectedUp = null;
+        matchedCount++;
+        if (matchedCount >= Math.min(4, currentIsland.letters.length)) {
+          showToast('全部配對完成！去最後一關囉！');
+          setTimeout(() => jumpToStep(3), 750);
+        }
+      } else {
+        sfx.retry();
+        const lowBtn = document.getElementById(`low-${l}`);
+        lowBtn.classList.add('animate-gentle-shake');
+        setTimeout(() => lowBtn.classList.remove('animate-gentle-shake'), 450);
+        showToast('再找找看喔，快找到囉！');
+      }
+    }
+
+    /* ---------- 關卡 4：小小聽力挑單字 ---------- */
+    let wordPool = [];
+    let wordTarget = null;
+    let wordScore = 0;
+
+    function renderStepListenWord() {
+      wordPool = [...currentIsland.letters].sort(() => Math.random() - 0.5).slice(0, 3);
+      wordScore = 0;
+      nextWordQuestion();
+    }
+
+    function nextWordQuestion() {
+      if (wordScore >= 3) {
+        awardIslandStamp(currentIsland.id);
+        return;
+      }
+      wordTarget = wordPool[wordScore];
+      const targetItem = LETTERS_DATA[wordTarget];
+      const distractors = currentIsland.letters.filter(l => l !== wordTarget).sort(() => Math.random() - 0.5).slice(0, 2);
+      const options = [wordTarget, ...distractors].sort(() => Math.random() - 0.5);
+
+      document.getElementById('island-game-body').innerHTML = `
+        <div class="card-soft rounded-3xl p-5 sm:p-8 flex flex-col items-center text-center gap-5">
+          <div class="text-sm font-bold text-ink/60">小小聽力挑單字 · 第 ${wordScore + 1} / 3 題</div>
+          <h3 class="font-title font-bold text-2xl sm:text-3xl text-ink">Where is the ${targetItem.word}?</h3>
+          <button onclick="speak('Where is the ${targetItem.word}?', 'en-US')" class="btn-soft rounded-full bg-coral text-white font-bold px-8 py-3.5 text-lg flex items-center gap-2">
+            <span>🔊</span>
+            <span>再聽一次</span>
+          </button>
+          <div class="grid grid-cols-3 gap-3 sm:gap-5 w-full max-w-xl">
+            ${options.map(k => {
+              const it = LETTERS_DATA[k];
+              return `
+                <button onclick="checkWordPick(this, '${k}')" class="btn-soft rounded-3xl bg-cream border-3 border-ink/10 hover:border-sage p-3 sm:p-5 flex flex-col items-center justify-center gap-1.5">
+                  <span class="text-5xl sm:text-6xl">${it.emoji}</span>
+                  <span class="font-letter font-bold text-base sm:text-lg text-ink">${it.up} · ${it.word}</span>
+                  ${saveData.settings.showZhHint ? `<span class="text-xs font-bold text-ink/60">${it.zh}</span>` : ''}
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+      setTimeout(() => speak(`Where is the ${targetItem.word}?`, 'en-US'), 250);
+    }
+
+    function checkWordPick(btn, picked) {
+      if (picked === wordTarget) {
+        sfx.correct();
+        addStars(1);
+        wordScore++;
+        showToast('答對了！你好棒 ⭐');
+        setTimeout(nextWordQuestion, 650);
+      } else {
+        sfx.retry();
+        btn.classList.add('animate-gentle-shake');
+        setTimeout(() => btn.classList.remove('animate-gentle-shake'), 450);
+        showToast(`這是 ${LETTERS_DATA[picked].word} 喔！再試一次`);
+      }
+    }
+
+    /* =====================================================================
+       10. 易混淆偵探島 (b/d, p/q, m/n)
+    ===================================================================== */
+    let detScore = 0;
+    let detTarget = 'b';
+    let detStep = 'cards'; // 'cards' | 'quiz'
+
+    function startDetectiveIsland() {
+      detScore = 0;
+      detStep = 'cards';
+      renderDetectiveCards();
+    }
+
+    function renderDetectiveCards() {
+      const html = CONFUSING_PAIRS.map(p => `
+        <div class="bg-cream rounded-3xl p-4 sm:p-5 border-2 border-honey/60 flex flex-col items-center text-center gap-2">
+          <div class="font-letter font-bold text-6xl text-ink flex items-center gap-6">
+            <button onclick="speak('${p.pair[0]}', 'en-US')" class="px-4 py-1 rounded-2xl bg-card shadow-sm hover:scale-105 transition">${p.pair[0]}</button>
+            <span class="text-ink/25 text-3xl">vs</span>
+            <button onclick="speak('${p.pair[1]}', 'en-US')" class="px-4 py-1 rounded-2xl bg-card shadow-sm hover:scale-105 transition">${p.pair[1]}</button>
+          </div>
+          <div class="font-title font-bold text-lg text-coralDark mt-1">${p.title}</div>
+          <div class="text-sm font-bold text-ink/75">${p.tip}</div>
+        </div>
+      `).join('');
+
+      stage.innerHTML = `
+        <div class="animate-pop-in flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <button onclick="goHome()" class="btn-soft min-h-[46px] px-3.5 rounded-2xl bg-card border-2 border-ink/10 font-bold text-ink text-sm">← 回地圖</button>
+            <h2 class="font-title font-bold text-xl sm:text-2xl text-ink">👑 易混淆偵探島</h2>
+            <div class="w-16"></div>
+          </div>
+          <div class="card-soft rounded-3xl p-4 sm:p-6 flex flex-col gap-3">
+            <p class="text-center font-bold text-ink/75">先點點看下面三組雙胞胎字母，記住小口訣後就開始挑戰！</p>
+            ${html}
+            <button onclick="nextDetectiveQuiz()" class="btn-soft mt-2 w-full rounded-2xl bg-coral text-white font-bold text-xl py-4">
+              開始鷹眼挑戰（答對 6 題拿印章）🔍
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function nextDetectiveQuiz() {
+      if (detScore >= 6) {
+        awardIslandStamp('detective');
+        return;
+      }
+      const pairObj = CONFUSING_PAIRS[Math.floor(Math.random() * CONFUSING_PAIRS.length)];
+      detTarget = pairObj.pair[Math.floor(Math.random() * 2)];
+      stage.innerHTML = `
+        <div class="animate-pop-in flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <button onclick="goHome()" class="btn-soft min-h-[46px] px-3.5 rounded-2xl bg-card border-2 border-ink/10 font-bold text-ink text-sm">← 回地圖</button>
+            <div class="font-bold text-coralDark">進度：${detScore} / 6</div>
+          </div>
+          <div class="card-soft rounded-3xl p-6 sm:p-10 flex flex-col items-center text-center gap-6">
+            <h3 class="font-title font-bold text-2xl sm:text-3xl text-ink">偵探請聽音：哪一個是剛剛唸的字母？</h3>
+            <button onclick="speak('${detTarget}', 'en-US')" class="btn-soft rounded-full bg-honey text-white font-bold px-8 py-4 text-xl">
+              🔊 再聽一次
+            </button>
+            <div class="grid grid-cols-2 gap-6 w-full max-w-sm">
+              ${pairObj.pair.map(ch => `
+                <button onclick="checkDetective(this, '${ch}')" class="btn-soft rounded-3xl bg-skySoft text-white font-letter font-bold text-7xl py-8 shadow-md">
+                  ${ch}
+                </button>
+              `).join('')}
+            </div>
+            <div class="text-xs sm:text-sm font-bold text-ink/60">${pairObj.tip}</div>
+          </div>
+        </div>
+      `;
+      setTimeout(() => speak(detTarget, 'en-US'), 250);
+    }
+
+    function checkDetective(btn, picked) {
+      if (picked === detTarget) {
+        sfx.correct();
+        addStars(1);
+        detScore++;
+        showToast('鷹眼超準！答對了 ⭐');
+        setTimeout(nextDetectiveQuiz, 600);
+      } else {
+        sfx.retry();
+        btn.classList.add('animate-gentle-shake');
+        setTimeout(() => btn.classList.remove('animate-gentle-shake'), 450);
+        showToast(`這是 ${picked} 喔，再聽一次 ${detTarget}`);
+      }
+    }
+
+    /* ---------- 過關蓋章畫面 ---------- */
+    function awardIslandStamp(islandId) {
+      sfx.stamp();
+      spawnConfetti(40);
+      const island = ISLANDS.find(i => i.id === islandId);
+      const today = new Date().toLocaleDateString('zh-TW');
+      saveData.stamps[islandId] = today;
+      addStars(3);
+
+      stage.innerHTML = `
+        <div class="card-soft rounded-3xl p-8 text-center flex flex-col items-center gap-4 max-w-md mx-auto my-auto animate-pop-in">
+          <div class="w-32 h-32 rounded-full ${island.color} text-white flex items-center justify-center text-6xl shadow-lg animate-stamp">
+            ${island.emoji}
+          </div>
+          <h2 class="font-title font-bold text-3xl text-ink">恭喜過關！</h2>
+          <p class="font-bold text-lg text-ink/80">你獲得了「<span class="text-coralDark">${island.stampName}</span>」與 3 顆星星！</p>
+          <div class="flex flex-col sm:flex-row gap-3 w-full mt-2">
+            <button onclick="showPassport()" class="btn-soft flex-1 rounded-2xl bg-lavender text-white font-bold py-3.5 px-4">
+              去看集章護照 🏅
+            </button>
+            <button onclick="goHome()" class="btn-soft flex-1 rounded-2xl bg-sage text-white font-bold py-3.5 px-4">
+              回探險地圖 🗺️
+            </button>
+          </div>
+        </div>
+      `;
+      speak(`恭喜過關！你獲得了${island.stampName}！`, 'zh-TW');
+    }
+
+    // 初始化
+    persistSave();
+  </script>
+</body>
+</html>
